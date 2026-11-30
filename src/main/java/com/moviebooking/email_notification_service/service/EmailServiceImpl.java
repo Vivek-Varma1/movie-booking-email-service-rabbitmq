@@ -46,49 +46,61 @@ public class EmailServiceImpl implements EmailService {
 String html = """
         <!DOCTYPE html>
         <html lang="en">
-        <body style="margin:0;padding:0;background-color:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">
-            <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background-color:#f1f5f9;padding:32px 16px;">
+        <body style="margin:0;padding:0;background-color:#F0F0F0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#1C1C1C;">
+            <table role="presentation" width="100%%" cellpadding="0" cellspacing="0"
+                   style="background-color:#F0F0F0;padding:32px 16px;">
                 <tr>
                     <td align="center">
                         <table role="presentation" width="100%%" cellpadding="0" cellspacing="0"
-                               style="max-width:520px;background-color:#ffffff;border-radius:12px;overflow:hidden;">
+                               style="max-width:520px;background-color:#FFFFFF;border:1px solid #E3E3E3;border-radius:16px;overflow:hidden;">
+
                             <tr>
-                                <td style="background-color:#1d4ed8;padding:24px 32px;text-align:center;">
-                                    <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">
-                                        YourApp
+                                <td style="background-color:#5B2FD0;padding:24px 32px;text-align:center;">
+                                    <h1 style="margin:0;color:#FFFFFF;font-size:24px;font-weight:700;letter-spacing:0.3px;">
+                                        Cineverse
                                     </h1>
                                 </td>
                             </tr>
+
                             <tr>
                                 <td style="padding:32px;">
-                                    <h2 style="margin:0 0 12px;font-size:22px;color:#0f172a;">
+                                    <h2 style="margin:0 0 12px;font-size:22px;color:#1C1C1C;">
                                         Verify your email
                                     </h2>
-                                    <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#475569;">
-                                        Use the verification code below to continue. This code expires in 5 minutes.
+
+                                    <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#5F5F5F;">
+                                        Enter this verification code to continue with Cineverse.
+                                        It expires in <strong style="color:#1C1C1C;">5 minutes</strong>.
                                     </p>
 
-                                    <div style="padding:20px;background-color:#eff6ff;border:1px solid #dbeafe;border-radius:8px;text-align:center;">
-                                        <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:1px;color:#64748b;text-transform:uppercase;">
-                                            Verification code
-                                        </p>
-                                        <div style="font-size:32px;font-weight:700;letter-spacing:8px;color:#1d4ed8;">
-                                            %s
-                                        </div>
-                                    </div>
+                                    <table role="presentation" width="100%%" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td align="center"
+                                                style="padding:22px 12px;background-color:#F1E8FF;border:1px solid #C4B5FD;border-radius:12px;">
+                                                <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#5F5F5F;text-transform:uppercase;">
+                                                    Verification code
+                                                </p>
+                                                <div style="font-size:34px;font-weight:700;letter-spacing:9px;color:#6C47FF;">
+                                                    %s
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
 
-                                    <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#475569;">
+                                    <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#5F5F5F;">
                                         If you didn’t request this code, you can safely ignore this email.
                                     </p>
                                 </td>
                             </tr>
+
                             <tr>
-                                <td style="padding:18px 32px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
-                                    <p style="margin:0;font-size:12px;color:#94a3b8;">
-                                        This is an automated message. Please don’t reply.
+                                <td style="padding:16px 32px;background-color:#F2F2F2;border-top:1px solid #E3E3E3;text-align:center;">
+                                    <p style="margin:0;font-size:12px;color:#9A9A9A;">
+                                        This is an automated message from Cineverse. Please don’t reply.
                                     </p>
                                 </td>
                             </tr>
+
                         </table>
                     </td>
                 </tr>
@@ -97,8 +109,8 @@ String html = """
         </html>
         """.formatted(event.otpCode());
 
-// sendViaResend(event.email(), "Your  verification code", html);
-        sendViaResend(event.email(), "🔑 Your Verification Code", html);
+sendViaResend(event.email(), "Your Cineverse verification code", html);
+        // sendViaResend(event.email(), "🔑 Your Verification Code", html);
     }
 
     @Override
